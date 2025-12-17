@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SkyWings Airline Services</title>
+</head>
+<body>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background-color: #192332ff;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.logo {
+  display: block;
+  margin: 20px auto;
+  max-width: 200px;
+}
+
+section {
+  padding: 30px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  color: #0078D7;
+}
+
+form {
+  display: grid;
+  gap: 15px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 5px;
+}
+
+button {
+  background-color: #0078D7;
+  color: orange;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#result {
+  margin-top: 20px;
+  background: white;
+  padding: 15px;
+  border-left: 5px solid #0078D7;
+  display: none;
+}
+</style>
+
+<header>
+  
+  <h1>SkyWings Airline Services</h1>
+
+  <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTB2aJ9lQOVhFxBni8nu9zaPodb5TXYJV7ydkIZdDLhIsTSIRs2K_PxZSQ3hpzwz_JG61g3Jq2f"
+       style="width:100%; max-height:380px; object-fit:cover; margin-top:15px;">
+</header>
+
+
+<section id="booking">
+  <h2>Book Your Flight</h2>
+
+  <form id="flightForm">
+
+    <label>Origin:</label>
+    <input type="text" id="origin" required>
+
+    <label>Destination:</label>
+    <input type="text" id="destination" required>
+
+    <label>Departure Date:</label>
+    <input type="date" id="date" required>
+
+    <label>Class:</label>
+    <select id="class">
+      <option>Economy</option>
+      <option>Business</option>
+      <option>First Class</option>
+    </select>
+
+    <button type="submit">Search Flights</button>
+  </form>
+
+  <!-- RESULT BOX -->
+  <div id="result"></div>
+
+</section>
+
+<script>
+// Flight Database With Prices
+let flights = [
+  { 
+    flight: "SW101", from: "new york", to: "london", 
+    depart: "08:00 AM", arrive: "08:00 PM",
+    price: { economy: 500, business: 1500, first: 3000 }
+  },
+  { 
+    flight: "SW202", from: "delhi", to: "dubai", 
+    depart: "10:30 AM", arrive: "12:45 PM",
+    price: { economy: 200, business: 700, first: 1200 }
+  },
+  { 
+    flight: "SW303", from: "mumbai", to: "hyderabad", 
+    depart: "10:30 PM", arrive: "12:45 AM",
+    price: { economy: 80, business: 200, first: 350 }
+  },
+  { 
+    flight: "SW404", from: "delhi", to: "bengaluru", 
+    depart: "1:30 PM", arrive: "3:45 AM",
+    price: { economy: 120, business: 350, first: 600 }
+  }
+];
+
+document.getElementById("flightForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let origin = document.getElementById("origin").value.trim().toLowerCase();
+    let destination = document.getElementById("destination").value.trim().toLowerCase();
+    let travelClass = document.getElementById("class").value;
+
+    // find matching flight
+    let match = flights.find(f =>
+      f.from === origin && f.to === destination
+    );
+
+    let resultBox = document.getElementById("result");
+
+    if (match) {
+
+        // price selection based on class
+        let selectedPrice = 
+            travelClass === "Economy" ? match.price.economy :
+            travelClass === "Business" ? match.price.business :
+            match.price.first;
+
+        resultBox.style.display = "block";
+        resultBox.innerHTML = `
+          <h3>Flight Found</h3>
+          <p><strong>Flight:</strong> ${match.flight}</p>
+          <p><strong>Departure:</strong> ${match.depart}</p>
+          <p><strong>Arrival:</strong> ${match.arrive}</p>
+          <p><strong>Class:</strong> ${travelClass}</p>
+          <p><strong>Ticket Price:</strong> $${selectedPrice}</p>
+        `;
+    } else {
+        resultBox.style.display = "block";
+        resultBox.innerHTML = `
+          <h3>No flights found</h3>
+          <p>Please check your origin and destination again.</p>
+        `;
+    }
+});
+</script>
+
+</body>
+</html>
